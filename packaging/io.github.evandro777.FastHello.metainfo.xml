@@ -44,6 +44,14 @@
     <launchable type="desktop-id">io.github.evandro777.FastHello.desktop</launchable>
     <content_rating type="oars-1.1"/>
     <releases>
+        <release version="0.1.8" date="2026-12-04">
+            <description>
+                <p>The sidebar can be resized by dragging its edge, with the arrow keys, or reset with Return or a double-click.</p>
+                <p>The window position and maximized state are now remembered along with its size.</p>
+                <p>Preferences opens from a gear button, and dividers are lighter in the light theme.</p>
+                <p>The Flatpak moves to runtime 26.08, and its resize pointers follow your cursor theme.</p>
+            </description>
+        </release>
         <release version="0.1.7" date="2026-11-20">
             <description>
                 <p>Release 0.1.7: update Slint to 1.19 and raise the MSRV to 1.95.</p>

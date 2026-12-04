@@ -45,6 +45,7 @@ The same look and the same light, fast approach:
     - The preferences dialog has an Appearance choice (System, Light or Dark) and a Language choice (System, English or Português), both remembered.
 - What every Fast app gets from it:
     - One window: a second start raises the running one.
+    - The window comes back with its last size, position and maximized state (position is ignored on Wayland).
     - Settings written safely (private files, atomic writes, a damaged file is kept as a backup).
     - Preferences and About dialogs, light/dark and language switching, and shared controls that look the same in every app.
     - Flatpak with its own signed auto-update remote, an AppImage with delta updates, and CI.
