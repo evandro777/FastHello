@@ -3,6 +3,7 @@ import { WidgetsPage } from "widgets.slint";
 import { Family } from "family.slint";
 import { AboutCard, PrefRow } from "about.slint";
 import { MenuButton } from "controls.slint";
+import { Divider } from "divider.slint";
 
 // Strings built in Rust go through this global (never `format!` user-visible text in Rust).
 export global Tr {
@@ -41,7 +42,7 @@ component Dialog inherits Rectangle {
         background: Palette.background;
         border-radius: Family.radius;
         border-width: 1px;
-        border-color: Palette.border;
+        border-color: Family.hairline;
         TouchArea { }
         box := VerticalLayout {
             padding: 16px;
@@ -115,6 +116,14 @@ export component Main inherits Window {
     in-out property <bool> about-open: false;
     // The sidebar page; `in-out` so FASTHELLO_PAGE can open one directly (scripts/ui-snapshot.sh).
     in-out property <int> page: 0;
+    // Dragged with the divider; not saved (shortcut: resets to 176 each start).
+    in-out property <length> sidebar-width: 176px;
+    // The sidebar is never narrower than its header, nor so wide that the page beside it drops below 424px (what the
+    // Widgets page needs in pt_BR).
+    property <length> sidebar-max: max(side.min-width, root.width - 424px);
+    // Set here because the layout below no longer sizes the window: that would loop through `sidebar-max`.
+    min-width: side.min-width + 424px;
+    min-height: 300px;
     in property <[StandardListViewItem]> items;
     in property <[[StandardListViewItem]]> files;
     in property <int> files-total;
@@ -192,10 +201,11 @@ export component Main inherits Window {
         key-pressed(event) => { return root.type-to-search(event); }
 
         HorizontalLayout {
-            Rectangle {
-                width: 176px;
+            x: 0px;
+            sidebar := Rectangle {
+                width: clamp(root.sidebar-width, side.min-width, root.sidebar-max);
                 background: Palette.alternate-background;
-                VerticalLayout {
+                side := VerticalLayout {
                     padding: 8px;
                     spacing: 8px;
                     HorizontalLayout {
@@ -255,6 +265,17 @@ export component Main inherits Window {
                 sort-files(c, asc) => { root.sort-files(c, asc); }
                 filter-changed(q, k, big) => { root.filter-changed(q, k, big); }
             }
+        }
+
+        // Inside main-keys: clicking it takes focus, and Ctrl+Tab and type-to-search must keep working afterwards.
+        Divider {
+            x: sidebar.width - 4px;
+            width: 8px;
+            vertical: true;
+            label: @tr("Resize sidebar");
+            position: sidebar.width;
+            resize(value) => { root.sidebar-width = clamp(value, side.min-width, root.sidebar-max); }
+            reset => { root.sidebar-width = 176px; }
         }
     }
 

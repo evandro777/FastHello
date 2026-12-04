@@ -60,9 +60,12 @@
   dd { margin:0; color:var(--quiet); }
   ol { padding-left:1.4rem; }
   li { margin:6px 0; }
-  .family { columns: 2 280px; list-style:none; padding:0; }
-  .family li { break-inside:avoid; }
-  .family a { font-weight:600; }
+  .apps { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap:24px; list-style:none; padding:0; }
+  .apps > li { margin:0; border:1px solid var(--line); border-radius:8px; overflow:hidden; display:flex; flex-direction:column; }
+  .apps img { display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:contain; background:var(--code); border-bottom:1px solid var(--line); }
+  .apps h3 { margin:12px 16px 0; font-size:1.15rem; }
+  .apps p { margin:4px 16px; color:var(--quiet); }
+  .apps ul { margin:8px 16px 16px; padding-left:1.2rem; font-size:.9rem; }
 
   @media (max-width: 640px) {
     h1 { font-size:2.1rem; }
@@ -79,6 +82,9 @@
     <img src="icon.svg" alt="" width="32" height="32">
     <b>FastHello</b>
     <nav>
+      <!-- template:start -->
+      <a href="#apps">Apps</a>
+      <!-- template:end -->
       <a href="https://github.com/evandro777/FastHello">GitHub</a>
       <a href="https://github.com/evandro777/FastHello/releases">Releases</a>
     </nav>
@@ -134,6 +140,103 @@
     <dt>Ready to ship</dt><dd>Flatpak with its own signed update remote, an AppImage with delta updates, and CI.</dd>
   </dl>
 
+  <!-- template:start -->
+  <h2 id="apps">Fast apps built from this template</h2>
+  <p>Each one is a separate project with its own releases. Pick one to read more and install it.</p>
+  <ul class="apps">
+    <li>
+      <a href="https://github.com/evandro777/FastApiClient"><img src="https://raw.githubusercontent.com/evandro777/FastApiClient/master/docs/screenshots/main.png" width="1280" height="672" loading="lazy" alt="FastApiClient window"></a>
+      <h3><a href="https://github.com/evandro777/FastApiClient">FastApiClient</a></h3>
+      <p>REST API client.</p>
+      <ul>
+        <li>Projects and nested folders of requests</li>
+        <li>Environment variables and URL preview</li>
+        <li>JSON and XML editing, Insomnia v5 import</li>
+      </ul>
+    </li>
+    <li>
+      <a href="https://github.com/evandro777/FastCheckup"><img src="https://raw.githubusercontent.com/evandro777/FastCheckup/master/docs/screenshots/overview.png" width="1200" height="720" loading="lazy" alt="FastCheckup overview page"></a>
+      <h3><a href="https://github.com/evandro777/FastCheckup">FastCheckup</a></h3>
+      <p>See what is slow, large, unused or exposed, and act on it.</p>
+      <ul>
+        <li>Startup apps, services and disk clean-up</li>
+        <li>Disk health and security checks</li>
+        <li>Scans change nothing; every change asks first</li>
+      </ul>
+    </li>
+    <li>
+      <a href="https://github.com/evandro777/FastClipboard"><img src="https://raw.githubusercontent.com/evandro777/FastClipboard/master/docs/screenshots/popup.png" width="600" height="450" loading="lazy" alt="FastClipboard history popup"></a>
+      <h3><a href="https://github.com/evandro777/FastClipboard">FastClipboard</a></h3>
+      <p>Clipboard history, opened with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd>.</p>
+      <ul>
+        <li>Text, HTML and images, searched as you type</li>
+        <li>Pastes back into the window you were using</li>
+        <li>Skips copies that password managers flag</li>
+      </ul>
+    </li>
+    <li>
+      <a href="https://github.com/evandro777/FastClock"><img src="https://raw.githubusercontent.com/evandro777/FastClock/master/docs/screenshots/main.png" width="600" height="450" loading="lazy" alt="FastClock window"></a>
+      <h3><a href="https://github.com/evandro777/FastClock">FastClock</a></h3>
+      <p>Alarm, timer, stopwatch and Pomodoro.</p>
+      <ul>
+        <li>Repeating alarms with your own sound</li>
+        <li>Notifications with Snooze and Stop</li>
+        <li>Keeps ringing from the tray</li>
+      </ul>
+    </li>
+    <li>
+      <a href="https://github.com/evandro777/FastDB"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/evandro777/FastDB/master/docs/screenshots/main-dark.png"><img src="https://raw.githubusercontent.com/evandro777/FastDB/master/docs/screenshots/main-light.png" width="1100" height="700" loading="lazy" alt="FastDB with a query and its result"></picture></a>
+      <h3><a href="https://github.com/evandro777/FastDB">FastDB</a></h3>
+      <p>MariaDB, MySQL and SQLite client.</p>
+      <ul>
+        <li>Schema tree and query tabs with their own sessions</li>
+        <li>SQL editor with completion and formatting</li>
+        <li>Result grid that tells NULL from empty</li>
+      </ul>
+    </li>
+    <li>
+      <a href="https://github.com/evandro777/FastEdit"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/evandro777/FastEdit/master/docs/screenshots/main-dark.png"><img src="https://raw.githubusercontent.com/evandro777/FastEdit/master/docs/screenshots/main-light.png" width="860" height="640" loading="lazy" alt="FastEdit with a Markdown file open"></picture></a>
+      <h3><a href="https://github.com/evandro777/FastEdit">FastEdit</a></h3>
+      <p>Editor for Markdown and source code.</p>
+      <ul>
+        <li>Syntax colors, tabs and folder projects</li>
+        <li>Markdown writing helpers and lint</li>
+        <li>Follows changes made outside, honors EditorConfig</li>
+      </ul>
+    </li>
+    <li>
+      <a href="https://github.com/evandro777/FastMoji"><img src="https://raw.githubusercontent.com/evandro777/FastMoji/master/docs/screenshots/search.png" width="560" height="520" loading="lazy" alt="FastMoji searching for an emoji"></a>
+      <h3><a href="https://github.com/evandro777/FastMoji">FastMoji</a></h3>
+      <p>Popup emoji picker.</p>
+      <ul>
+        <li>Instant search, recent emojis first</li>
+        <li>Keyboard first, copies and pastes</li>
+        <li>Names and keywords in several languages</li>
+      </ul>
+    </li>
+    <li>
+      <a href="https://github.com/evandro777/FastProcMan"><img src="https://raw.githubusercontent.com/evandro777/FastProcMan/master/docs/screenshots/main.png" width="860" height="560" loading="lazy" alt="FastProcMan process list"></a>
+      <h3><a href="https://github.com/evandro777/FastProcMan">FastProcMan</a></h3>
+      <p>Process manager.</p>
+      <ul>
+        <li>Processes, services and file systems</li>
+        <li>CPU, memory, network, GPU and disk graphs</li>
+        <li>Warns before the system freezes</li>
+      </ul>
+    </li>
+    <li>
+      <a href="https://github.com/evandro777/FastSync"><img src="https://raw.githubusercontent.com/evandro777/FastSync/master/docs/screenshots/main.png" width="600" height="620" loading="lazy" alt="FastSync with one card per linked account"></a>
+      <h3><a href="https://github.com/evandro777/FastSync">FastSync</a></h3>
+      <p>Two-way cloud folder sync. Early version: keep backups.</p>
+      <ul>
+        <li>Dropbox; Google Drive, OneDrive and MEGA are experimental</li>
+        <li>Delete guard and a local trash</li>
+        <li>Conflicts keep both copies</li>
+      </ul>
+    </li>
+  </ul>
+  <!-- template:end -->
+
   <h2 id="install">Install with Flatpak (updates itself)</h2>
   <p>This remote keeps FastHello updated with <code>flatpak update</code> and your software centre:</p>
 <pre>flatpak remote-add --system --if-not-exists fasthello https://evandro777.github.io/FastHello/fasthello.flatpakrepo
@@ -157,18 +260,6 @@ flatpak install --system fasthello io.github.evandro777.FastHello</pre>
     <li>Run <code>flatpak/new-signing-key.sh</code>, follow <code>RELEASING.md</code>, then tag <code>v0.1.0</code>.</li>
   </ol>
   <!-- template:end -->
-
-  <h2>The Fast apps</h2>
-  <p>Built from the same starter kit:</p>
-  <ul class="family">
-    <li><a href="https://github.com/evandro777/FastApiClient">FastApiClient</a><br><small>REST API client</small></li>
-    <li><a href="https://github.com/evandro777/FastCheckup">FastCheckup</a><br><small>Inspect your system and act on each finding</small></li>
-    <li><a href="https://github.com/evandro777/FastClipboard">FastClipboard</a><br><small>Clipboard history</small></li>
-    <li><a href="https://github.com/evandro777/FastClock">FastClock</a><br><small>Alarm, timer, stopwatch and Pomodoro</small></li>
-    <li><a href="https://github.com/evandro777/FastMoji">FastMoji</a><br><small>Popup emoji picker</small></li>
-    <li><a href="https://github.com/evandro777/FastProcMan">FastProcMan</a><br><small>Process manager</small></li>
-    <li><a href="https://github.com/evandro777/FastSync">FastSync</a><br><small>Two-way cloud folder sync</small></li>
-  </ul>
 
   <h2>License</h2>
   <p>GPL-3.0-or-later. See the <a href="https://github.com/evandro777/FastHello">repository</a>.</p>

@@ -14,6 +14,7 @@ T = [
     ("Main", "Widgets", ["Widgets"]),
     ("SettingsDialog", "Preferences", ["Preferências"]),
     ("Main", "Preferences", ["Preferências"]),
+    ("Main", "Resize sidebar", ["Redimensionar barra lateral"]),
     ("SettingsDialog", "Appearance", ["Aparência"]),
     ("SettingsDialog", "System", ["Sistema"]),
     ("SettingsDialog", "Light", ["Claro"]),

@@ -17,11 +17,25 @@ Page: <https://evandro777.github.io/FastHello/>
   <img src="docs/screenshots/widgets-table-light.png" width="600" alt="The FastHello Widgets page on its Table tab: a search box, a filter panel and a sortable list of files">
 </picture>
 
+## Fast apps built from this template
+
+The same look and the same light, fast approach:
+
+- [FastApiClient](https://github.com/evandro777/FastApiClient): REST API client.
+- [FastCheckup](https://github.com/evandro777/FastCheckup): inspect your Linux system and act on each finding.
+- [FastClipboard](https://github.com/evandro777/FastClipboard): clipboard history.
+- [FastClock](https://github.com/evandro777/FastClock): alarm, timer, stopwatch and Pomodoro.
+- [FastDB](https://github.com/evandro777/FastDB): MariaDB, MySQL and SQLite client.
+- [FastEdit](https://github.com/evandro777/FastEdit): editor for Markdown and source code.
+- [FastMoji](https://github.com/evandro777/FastMoji): popup emoji picker.
+- [FastProcMan](https://github.com/evandro777/FastProcMan): process manager.
+- [FastSync](https://github.com/evandro777/FastSync): two-way cloud folder sync.
+
 ## Features
 
 - What you can try:
     - Type your name and the greeting updates as you type.
-    - A sidebar switches between Hello and Widgets. Its burger button opens the preferences dialog (Appearance and Language). Its About button opens a dialog with the icon, version, description and website link.
+    - A sidebar switches between Hello and Widgets; drag its edge to resize it (arrow keys work too, and double-click or Return resets it). Its gear button opens the preferences dialog (Appearance and Language). Its About button opens a dialog with the icon, version, description and website link.
     - The Widgets page has five tabs (Ctrl+Tab and Ctrl+Shift+Tab step through them, and wrap around):
         - Inputs: checkbox, slider, spin box, switch, radio buttons, password field and text area, some of them linked to each other.
         - List: an add/remove list.
@@ -82,18 +96,6 @@ The AppImage does not update itself, but it has update information built in, so 
 2. Replace the example pages, the icon (`docs/ICON-STYLE.md`) and the text marked `EDIT` in `docs/site/index.html`, the metainfo and `AGENTS.md`.
 3. Run `flatpak/new-signing-key.sh`, do the one-time setup in [`RELEASING.md`](RELEASING.md), then tag `v0.1.0`.
 <!-- template:end -->
-
-## Other Fast apps
-
-Built from this template, with the same look and the same light, fast approach:
-
-- [FastApiClient](https://github.com/evandro777/FastApiClient): REST API client.
-- [FastCheckup](https://github.com/evandro777/FastCheckup): inspect your Linux system and act on each finding.
-- [FastClipboard](https://github.com/evandro777/FastClipboard): clipboard history.
-- [FastClock](https://github.com/evandro777/FastClock): alarm, timer, stopwatch and Pomodoro.
-- [FastMoji](https://github.com/evandro777/FastMoji): popup emoji picker.
-- [FastProcMan](https://github.com/evandro777/FastProcMan): process manager.
-- [FastSync](https://github.com/evandro777/FastSync): two-way cloud folder sync.
 
 ## Build & Configurations
 

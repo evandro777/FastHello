@@ -31,6 +31,10 @@ msgctxt "Main"
 msgid "Preferences"
 msgstr "Preferências"
 
+msgctxt "Main"
+msgid "Resize sidebar"
+msgstr "Redimensionar barra lateral"
+
 msgctxt "SettingsDialog"
 msgid "Appearance"
 msgstr "Aparência"

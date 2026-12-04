@@ -44,7 +44,7 @@ App id: `io.github.evandro777.FastHello`.
 
 ```bash
 sudo apt install flatpak-builder
-flatpak install --user flathub org.freedesktop.Sdk//25.08 org.freedesktop.Sdk.Extension.rust-stable//25.08
+flatpak install --user flathub org.freedesktop.Sdk//26.08 org.freedesktop.Sdk.Extension.rust-stable//26.08
 flatpak/build.sh --devel      # installs io.github.evandro777.FastHello.Devel next to a release
 flatpak run io.github.evandro777.FastHello.Devel
 ```
@@ -52,7 +52,7 @@ flatpak run io.github.evandro777.FastHello.Devel
 `flatpak/build.sh` without `--devel` builds the real id; `--bundle` also writes `flatpak/fasthello.flatpak`. Crates are vendored
 into `flatpak/vendor` (git-ignored) because the sandboxed build has no network, and the build tree goes to
 `~/.cache/fasthello-flatpak` (set `FASTHELLO_FLATPAK_CACHE` to move it), so it stays out of the repository. The sandbox only gets the
-sockets listed in `finish-args` of the manifest. Settings live in `~/.var/app/io.github.evandro777.FastHello/data/FastHello/`.
+sockets listed in `finish-args` of the manifest and read-only access to the icon folders, for the mouse pointer theme. Settings live in `~/.var/app/io.github.evandro777.FastHello/data/FastHello/`.
 
 How the signed remote is built on GitHub, and how to make its key: [`docs/FLATPAK-SIGNING.md`](docs/FLATPAK-SIGNING.md).
 
@@ -67,7 +67,7 @@ appimage/build.sh             # needs appimagetool on PATH; writes FastHello-<ve
 `$XDG_DATA_HOME/FastHello/settings.toml` (defaults to `~/.local/share/FastHello`; in the Flatpak under `~/.var/app/<app-id>/data/`):
 
 - `language`: `""` follows the system locale; otherwise a code such as `"pt_BR"`. The Language choice in the settings dialog offers `""`, `"en"` and `"pt_BR"`, applies at once and is saved at once.
-- `theme`: `""` follows the system light/dark mode; `"light"` or `"dark"` forces one. Set in the settings dialog (burger button), saved at once.
-- `width`, `height`: the window size, saved when the app exits.
+- `theme`: `""` follows the system light/dark mode; `"light"` or `"dark"` forces one. Set in the settings dialog (gear button), saved at once.
+- `width`, `height`, `x`, `y`, `maximized`: the window size, position and maximized state, saved when the app exits (a maximized window keeps the last normal size and position). The position is ignored on Wayland.
 
 (Edit: document the settings the app adds.)

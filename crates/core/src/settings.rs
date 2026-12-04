@@ -20,6 +20,10 @@ pub struct Settings {
     pub theme: String,
     pub width: u32,
     pub height: u32,
+    /// Top-left of the normal (not maximized) window; `None` lets the window manager choose.
+    pub x: Option<i32>,
+    pub y: Option<i32>,
+    pub maximized: bool,
 }
 
 impl Default for Settings {
@@ -29,6 +33,9 @@ impl Default for Settings {
             theme: String::new(),
             width: 600,
             height: 450,
+            x: None,
+            y: None,
+            maximized: false,
         }
     }
 }
@@ -101,6 +108,7 @@ mod tests {
     fn old_files_still_load() {
         let parsed: Settings = toml::from_str("width = 700").unwrap();
         assert_eq!((parsed.width, parsed.language.as_str()), (700, ""));
+        assert_eq!((parsed.x, parsed.y, parsed.maximized), (None, None, false));
     }
 
     #[test]
@@ -122,6 +130,9 @@ mod tests {
             theme: "dark".into(),
             width: 700,
             height: 500,
+            x: Some(-20),
+            y: Some(30),
+            maximized: true,
         };
         s.save_to(&dir).unwrap();
         let loaded = Settings::load_from(&dir);
@@ -134,6 +145,7 @@ mod tests {
             ),
             ("pt_BR", "dark", 700, 500)
         );
+        assert_eq!((loaded.x, loaded.y, loaded.maximized), (Some(-20), Some(30), true));
         let _ = fs::remove_dir_all(&dir);
     }
 

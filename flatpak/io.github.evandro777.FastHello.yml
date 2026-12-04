@@ -2,19 +2,24 @@ app-id: io.github.evandro777.FastHello
 runtime: org.freedesktop.Platform
 # Bump together with: the container image tag and the rust-stable lines in .github/workflows/flatpak.yml, and the
 # header of flatpak/build.sh.
-runtime-version: "25.08"
+runtime-version: "26.08"
 sdk: org.freedesktop.Sdk
 sdk-extensions:
   - org.freedesktop.Sdk.Extension.rust-stable
 command: fasthello
 
-# Wayland when available, otherwise X11. Keep this list as small as the app allows: no filesystem, network or GPU
-# access (software rendering). An app that needs a global hotkey, clipboard watching or synthetic keys is X11-only:
+# Wayland when available, otherwise X11. Keep this list as small as the app allows: no network or GPU access
+# (software rendering), and no filesystem beyond the read-only cursor themes. An app that needs a global hotkey, clipboard watching or synthetic keys is X11-only:
 # use `--socket=x11` instead of the two socket lines. A tray needs `--talk-name=org.kde.StatusNotifierWatcher`.
 finish-args:
   - --share=ipc
   - --socket=wayland
   - --socket=fallback-x11
+  # The sandbox has no cursor theme, so the resize pointers fall back to the plain arrow. Share the host's themes
+  # (read-only) and point the cursor loader at them; /run/host/share is the host's /usr/share.
+  - --filesystem=xdg-data/icons:ro
+  - --filesystem=~/.icons:ro
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
 
 modules:
   - name: fasthello

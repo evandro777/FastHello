@@ -122,10 +122,52 @@ fn is_printable(text: &str) -> bool {
     )
 }
 
+/// One `org.gnome.desktop.interface` value from the desktop's settings portal, as gdbus prints it (`(<<'Yaru'>>,)`).
+fn portal_setting(key: &str) -> Option<String> {
+    let out = std::process::Command::new("gdbus")
+        .args(["call", "--session", "--dest", "org.freedesktop.portal.Desktop"])
+        .args(["--object-path", "/org/freedesktop/portal/desktop"])
+        .args([
+            "--method",
+            "org.freedesktop.portal.Settings.Read",
+            "org.gnome.desktop.interface",
+            key,
+        ])
+        .output()
+        .ok()?;
+    let text = String::from_utf8(out.stdout).ok()?;
+    let v = match text.split('\'').nth(1) {
+        Some(s) => s.to_string(),
+        None => text.chars().filter(char::is_ascii_digit).collect(),
+    };
+    (out.status.success() && !v.is_empty() && v.len() < 64 && !v.contains('/')).then_some(v)
+}
+
+/// In the Flatpak the host's `icons/default` is a symlink into /etc, which the sandbox cannot follow, so the cursor
+/// loader finds no theme and shows a plain arrow for resize. Name the user's theme explicitly (the host icon
+/// directories are already shared and on `XCURSOR_PATH`).
+fn flatpak_cursor_theme() {
+    if std::env::var_os("FLATPAK_ID").is_none() || std::env::var_os("XCURSOR_THEME").is_some() {
+        return;
+    }
+    // SAFETY: runs first in main, before any thread exists.
+    unsafe {
+        if let Some(theme) = portal_setting("cursor-theme") {
+            std::env::set_var("XCURSOR_THEME", theme);
+        }
+        if std::env::var_os("XCURSOR_SIZE").is_none()
+            && let Some(size) = portal_setting("cursor-size")
+        {
+            std::env::set_var("XCURSOR_SIZE", size);
+        }
+    }
+}
+
 fn main() {
     if std::env::args().skip(1).any(|a| a == "-V" || a == "--version") {
         return println!("fasthello {}", env!("CARGO_PKG_VERSION"));
     }
+    flatpak_cursor_theme();
     // Fixtures (scripts/ui-snapshot.sh) never touch a real running instance. Debug builds only, like the fixtures.
     #[cfg(debug_assertions)]
     let fixture_run = fixtures::mode().is_some();
@@ -267,20 +309,21 @@ fn main() {
     }
     {
         let s = settings.borrow();
-        ui.window()
-            .set_size(slint::LogicalSize::new(s.width as f32, s.height as f32));
+        instance::place(ui.window(), (s.width, s.height), s.x.zip(s.y), s.maximized);
     }
-    ui.run().unwrap();
+    ui.show().unwrap();
+    // Without it the window is not active and keys keep going to the launching terminal.
+    instance::activate_when_mapped(&ui);
+    slint::run_event_loop().unwrap();
     // Normal exit only. A fixture run closed by hand must not overwrite the real file either.
     if fixture_run {
         return;
     }
     let mut settings = settings.borrow_mut();
-    // A maximized window's size is the screen's: keep the last normal size instead.
-    if !ui.window().is_maximized() {
-        let size = ui.window().size().to_logical(ui.window().scale_factor());
-        settings.width = size.width.round() as u32;
-        settings.height = size.height.round() as u32;
+    // A maximized window's size is the screen's: keep the last normal geometry instead.
+    settings.maximized = ui.window().is_maximized();
+    if let Some((w, h, x, y)) = instance::normal_geometry(ui.window()) {
+        (settings.width, settings.height, settings.x, settings.y) = (w, h, Some(x), Some(y));
     }
     settings.theme = theme_name(ui.get_color_scheme_index()).into();
     settings.save();
